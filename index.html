@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anna Stella Veritas · Cartomante a Milano</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0b14;
+      color: #f0e9f5;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== SFONDO ESOTERICO ANIMATO ===== */
+    .esoteric-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: floatNebula 20s ease-in-out infinite alternate;
+    }
+
+    .nebula-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #6c3b8a, transparent 70%);
+      top: -10%;
+      left: -10%;
+      animation-duration: 25s;
+    }
+
+    .nebula-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #2d1b69, transparent 70%);
+      bottom: -10%;
+      right: -10%;
+      animation-duration: 30s;
+      animation-delay: -5s;
+    }
+
+    .nebula-3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #8b3a5e, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 35s;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatNebula {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(60px, -40px) scale(1.1); }
+      66% { transform: translate(-30px, 50px) scale(0.9); }
+      100% { transform: translate(40px, 20px) scale(1.05); }
+    }
+
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #e4b87a;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #e4b87a, 0 0 20px rgba(228, 184, 122, 0.3);
+      animation: shootParticle linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes shootParticle {
+      0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .floating-symbols {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .symbol {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.06;
+      animation: floatSymbol 15s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .symbol:nth-child(1) { top: 10%; left: 5%; animation-duration: 18s; font-size: 3rem; }
+    .symbol:nth-child(2) { top: 70%; left: 90%; animation-duration: 22s; animation-delay: -4s; font-size: 2.5rem; }
+    .symbol:nth-child(3) { top: 40%; left: 80%; animation-duration: 20s; animation-delay: -8s; font-size: 2rem; }
+    .symbol:nth-child(4) { top: 80%; left: 15%; animation-duration: 25s; animation-delay: -12s; font-size: 3.5rem; }
+    .symbol:nth-child(5) { top: 20%; left: 60%; animation-duration: 16s; animation-delay: -6s; font-size: 2.8rem; }
+    .symbol:nth-child(6) { top: 55%; left: 20%; animation-duration: 28s; animation-delay: -2s; font-size: 2.2rem; }
+
+    @keyframes floatSymbol {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(20px, -30px) rotate(120deg) scale(1.1); }
+      66% { transform: translate(-15px, 25px) rotate(240deg) scale(0.9); }
+      100% { transform: translate(10px, -10px) rotate(360deg) scale(1); }
+    }
+
+    .glow-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(228, 184, 122, 0.04) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+      100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+
+    .magic-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(228, 184, 122, 0.04);
+      border-radius: 50%;
+      animation: rotateRing 40s linear infinite;
+    }
+
+    .magic-ring::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      width: 20px;
+      height: 4px;
+      background: rgba(228, 184, 122, 0.15);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 20px rgba(228, 184, 122, 0.05);
+    }
+
+    .magic-ring-2 {
+      width: 400px;
+      height: 400px;
+      animation-duration: 60s;
+      animation-direction: reverse;
+    }
+
+    @keyframes rotateRing {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* ===== CONTENUTO ===== */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TIPOGRAFIA */
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .gold {
+      color: #e4b87a;
+      text-shadow: 0 0 40px rgba(228, 184, 122, 0.15);
+    }
+
+    .subtle-glow {
+      text-shadow: 0 0 60px rgba(228, 184, 122, 0.08);
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 4rem;
+      position: relative;
+      border-bottom: 1px solid rgba(228, 184, 122, 0.10);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 10%;
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(228, 184, 122, 0.3), transparent);
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(228, 184, 122, 0.08);
+      border: 1px solid rgba(228, 184, 122, 0.15);
+      padding: 0.4rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #e4b87a;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      color: #b8adc7;
+      font-weight: 300;
+      max-width: 600px;
+      margin: 0.5rem auto 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #e4b87a;
+      opacity: 0.7;
+    }
+
+    /* ===== CONTATTI IN EVIDENZA ===== */
+    .contact-hero {
+      margin: 2.5rem auto 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+    }
+
+    .contact-hero .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-phone {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f0e9f5;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-phone:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 1rem 3.5rem;
+      background: linear-gradient(135deg, #e4b87a, #c99f5e);
+      color: #0d0b14;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 60px;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(228, 184, 122, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(228, 184, 122, 0.35);
+      background: linear-gradient(135deg, #f0ca8a, #d4a85e);
+    }
+
+    /* ===== NUOVO: BOTTONE NEGOZIO ===== */
+    .btn-shop {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.9rem 2.8rem;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 60px;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(124, 58, 237, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 1rem;
+    }
+
+    .btn-shop:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(124, 58, 237, 0.4);
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    .btn-shop .emoji {
+      margin-right: 0.6rem;
+    }
+
+    /* ===== SOCIAL ===== */
+    .social-section {
+      margin: 2rem 0 1.5rem;
+      text-align: center;
+    }
+
+    .social-section .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #6a5f7a;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .social-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #f0e9f5;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(228, 184, 122, 0.2);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-icon.facebook:hover {
+      background: #1877f2;
+      border-color: #1877f2;
+      color: #fff;
+    }
+
+    .social-icon.instagram:hover {
+      background: radial-gradient(circle at 30% 30%, #fdf497, #fdf497 10%, #fd5949 45%, #d6249f 70%, #285AEB 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .social-icon.tiktok:hover {
+      background: #000;
+      border-color: #fff;
+      color: #fff;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    }
+
+    .social-icon.shop:hover {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #fff;
+    }
+
+    /* SERVIZI */
+    .services-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0 2.5rem;
+    }
+
+    .service-item {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(228, 184, 122, 0.06);
+      transition: all 0.4s ease;
+    }
+
+    .service-item:hover {
+      background: rgba(228, 184, 122, 0.05);
+      border-color: rgba(228, 184, 122, 0.2);
+      transform: translateY(-6px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-item .icon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-item h3 {
+      font-size: 1.1rem;
+      color: #e4b87a;
+      margin-bottom: 0.2rem;
+    }
+
+    .service-item p {
+      font-size: 0.85rem;
+      color: #b8adc7;
+      font-weight: 300;
+    }
+
+    /* CITAZIONE */
+    .quote-block {
+      background: linear-gradient(135deg, rgba(228, 184, 122, 0.05), rgba(228, 184, 122, 0.01));
+      border-left: 3px solid #e4b87a;
+      padding: 2.5rem 2.8rem;
+      border-radius: 30px;
+      margin: 2rem 0 3rem;
+      position: relative;
+    }
+
+    .quote-block blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: #f0e9f5;
+      line-height: 1.6;
+    }
+
+    .quote-block .author {
+      display: block;
+      margin-top: 1rem;
+      font-style: normal;
+      font-weight: 300;
+      color: #e4b87a;
+      letter-spacing: 1px;
+    }
+
+    /* INDIRIZZO */
+    .address-glow {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(228, 184, 122, 0.02);
+      border-radius: 40px;
+      border: 1px dashed rgba(228, 184, 122, 0.10);
+      margin: 2rem 0 2rem;
+    }
+
+    .address-glow p {
+      font-size: 1rem;
+      color: #b8adc7;
+    }
+
+    .address-glow strong {
+      color: #e4b87a;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .address-glow .highlight {
+      display: inline-block;
+      background: rgba(228, 184, 122, 0.06);
+      padding: 0.3rem 1.5rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      border: 1px solid rgba(228, 184, 122, 0.08);
+    }
+
+    /* FOOTER */
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(228, 184, 122, 0.06);
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6a5f7a;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-note a {
+      color: #8f7ea3;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-note a:hover {
+      color: #e4b87a;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .quote-block blockquote {
+        font-size: 1.2rem;
+      }
+      .contact-hero {
+        flex-direction: column;
+        align-items: center;
+      }
+      .contact-hero .btn-contact {
+        width: 100%;
+        justify-content: center;
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+      }
+      .services-preview {
+        gap: 1rem;
+      }
+      .nebula-1, .nebula-2, .nebula-3 {
+        width: 300px;
+        height: 300px;
+      }
+      .magic-ring {
+        width: 300px;
+        height: 300px;
+      }
+      .magic-ring-2 {
+        width: 200px;
+        height: 200px;
+      }
+      .glow-center {
+        width: 400px;
+        height: 400px;
+      }
+      .social-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero .subtitle {
+        font-size: 1rem;
+      }
+      .quote-block {
+        padding: 1.5rem;
+      }
+      .quote-block blockquote {
+        font-size: 1rem;
+      }
+      .btn-shop {
+        width: 100%;
+        text-align: center;
+        padding: 0.9rem 1.5rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SFONDO ESOTERICO ANIMATO ===== -->
+  <div class="esoteric-bg">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="glow-center"></div>
+    <div class="magic-ring"></div>
+    <div class="magic-ring magic-ring-2"></div>
+    <div class="floating-symbols">
+      <span class="symbol">✦</span>
+      <span class="symbol">☽</span>
+      <span class="symbol">✧</span>
+      <span class="symbol">꩜</span>
+      <span class="symbol">✶</span>
+      <span class="symbol">☾</span>
+    </div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- ===== CONTENUTO ===== -->
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="badge">✦ letture spirituali dal 1990</div>
+      <h1>
+        <span class="gold">Anna Stella</span><br>
+        <span class="subtle-glow">Veritas</span>
+      </h1>
+      <p class="subtitle">
+        Cartomante sensitiva a Milano · oltre 30 anni di esperienza
+      </p>
+      <div class="signature">“le carte parlano, tu ascolta”</div>
+
+      <!-- CONTATTI IN EVIDENZA -->
+      <div class="contact-hero">
+        <a href="https://api.whatsapp.com/send/?phone=%2B393479166343&text=Buongiorno%20AnnaStella%2C%20vorrei%20avere%20maggiori%20informazioni%20sui%20suoi%20servizi...&type=phone_number&app_absent=0" target="_blank" class="btn-contact btn-whatsapp">
+          💬 WhatsApp
+          <span style="font-weight: 400; opacity: 0.8;">+39 347 916 6343</span>
+        </a>
+        <a href="tel:+393479166343" class="btn-contact btn-phone">
+          📞 Chiama ora
+          <span style="font-weight: 400; opacity: 0.7;">+39 347 916 6343</span>
+        </a>
+      </div>
+
+      <!-- BOTTONI AZIONE -->
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 0.5rem;">
+        <a href="https://www.annastellaveritas.com" target="_blank" class="btn-primary">
+          🌙 Sito ufficiale
+        </a>
+        <a href="https://magicshop-10012.myshopify.com/" target="_blank" class="btn-shop">
+          <span class="emoji">🛒</span> Negozio esoterico
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== SOCIAL ===== -->
+    <div class="social-section">
+      <span class="label">✦ Seguimi sui social ✦</span>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/vincenza.reghenzani.5" target="_blank" class="social-icon facebook" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/vincenzareghenzani" target="_blank" class="social-icon instagram" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@cartomanteanna6" target="_blank" class="social-icon tiktok" aria-label="TikTok">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.013 2.61-.018 3.91-.02.063 1.6.26 3.35 1.04 4.78.78 1.42 1.91 2.6 3.65 3.04v4.06c-1.18.18-2.37.15-3.53-.08-.04-.01-.08-.02-.12-.03v5.98c0 2.96-1.85 5.52-4.57 6.19-2.72.67-5.61-.28-7.39-2.39-1.78-2.11-2.19-5.02-1.08-7.51 1.11-2.49 3.61-4.1 6.28-4.05v4.26c-.81-.16-1.69-.02-2.38.43-1.02.67-1.68 1.85-1.67 3.08.01 1.46.98 2.74 2.42 3.14 1.44.4 2.99-.25 3.69-1.54.37-.7.47-1.52.28-2.3V.02z"/></svg>
+        </a>
+        <a href="https://magicshop-10012.myshopify.com/" target="_blank" class="social-icon shop" aria-label="Negozio">
+          🛒
+        </a>
+      </div>
+    </div>
+
+    <!-- SERVIZI -->
+    <section class="services-preview">
+      <div class="service-item">
+        <span class="icon">🃏</span>
+        <h3>Tarocchi</h3>
+        <p>Lettura intuitiva e profonda</p>
+      </div>
+      <div class="service-item">
+        <span class="icon">❤️</span>
+        <h3>Legamenti d'amore</h3>
+        <p>Rituali per riaccendere i sentimenti</p>
+      </div>
+      <div class="service-item">
+        <span class="icon">🌿</span>
+        <h3>Toglie negatività</h3>
+        <p>Pulizia energetica e protezione</p>
+      </div>
+      <div class="service-item">
+        <span class="icon">💰</span>
+        <h3>Fortuna nel denaro</h3>
+        <p>Attrai prosperità e opportunità</p>
+      </div>
+    </section>
+
+    <!-- CITAZIONE -->
+    <div class="quote-block">
+      <blockquote>
+        “Benvenuti nel mio mondo magico. Ogni consultazione è un viaggio personale alla scoperta delle risposte che cercate nel cuore e nell’anima.”
+        <span class="author">— Anna Stella Veritas</span>
+      </blockquote>
+    </div>
+
+    <!-- INDIRIZZO -->
+    <div class="address-glow">
+      <p>
+        <strong>Ricevo su appuntamento</strong> · chiama quando sei in zona<br>
+        <span class="highlight">🌙 via Palmanova 143 · Milano</span>
+      </p>
+      <p style="margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.5;">
+        ✦ anche a distanza · consulti telefonici e online
+      </p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-note">
+      <p>
+        <a href="https://www.annastellaveritas.com" target="_blank">annastellaveritas.com</a> · 
+        tutti i diritti riservati · 2026
+      </p>
+      <p style="margin-top: 0.4rem; opacity: 0.4; font-size: 0.7rem;">
+        ✦ un progetto dedicato all’ascolto e alla luce interiore ✦
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ===== PARTICHELLE / STELLE CADENTI =====
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      const count = 25;
+
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+
+        const startX = Math.random() * 100;
+        const startY = Math.random() * 100;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 150 + Math.random() * 250;
+
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance + 200;
+
+        particle.style.left = startX + '%';
+        particle.style.top = startY + '%';
+        particle.style.setProperty('--tx', tx + 'px');
+        particle.style.setProperty('--ty', ty + 'px');
+
+        particle.style.animationDuration = (8 + Math.random() * 12) + 's';
+        particle.style.animationDelay = (Math.random() * 20) + 's';
+        particle.style.width = (2 + Math.random() * 4) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.boxShadow = `0 0 ${6 + Math.random() * 10}px rgba(228, 184, 122, 0.3)`;
+
+        container.appendChild(particle);
+      }
+    })();
+  </script>
+
+</body>
+</html>
